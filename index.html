@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find The Best Price For Your Car</title>
+
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#1d2a38;
+    --muted:#6f7c87;
+    --primary:#0a84ff;
+    --primary-dark:#0066cc;
+    --radius:15px;
+  }
+
+  body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+
+  /* HERO SECTION */
+  .hero-banner{
+    background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80')
+      center/cover no-repeat;
+    padding:60px 20px;
+    text-align:center;
+    color:white;
+    position:relative;
+  }
+
+  .hero-banner::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:5;
+  }
+
+  .hero-banner h1{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:15px;
+  }
+
+  .hero-banner p{
+    font-size:16px;
+    max-width:600px;
+    margin:auto;
+    line-height:1.4;
+  }
+
+  .hero-btn{
+    margin-top:20px;
+    background:var(--primary);
+    padding:12px 32px;
+    font-size:18px;
+    color:white;
+    border-radius:var(--radius);
+    display:inline-block;
+    text-decoration:none;
+    transition:0.3s;
+  }
+  .hero-btn:hover{
+    background:var(--primary-dark);
+  }
+
+  /* MAIN TESTIMONIAL SECTION */
+  .testimonial-hero{
+    max-width:700px;
+    margin:40px auto;
+    background:var(--card);
+    padding:25px;
+    border-radius:var(--radius);
+    display:flex;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.07);
+  }
+
+  .testimonial-hero img{
+    width:120px;
+    height:120px;
+    border-radius:100%;
+    object-fit:cover;
+  }
+
+  .testimonial-hero-text{
+    font-size:16px;
+  }
+
+  .testimonial-hero-text strong{
+    display:block;
+    margin-top:8px;
+    font-size:18px;
+  }
+
+  /* ROTATING TESTIMONIALS */
+  .rotator{
+    max-width:700px;
+    margin:30px auto;
+    background:var(--card);
+    padding:20px;
+    border-radius:var(--radius);
+    box-shadow:0 4px 15px rgba(0,0,0,0.07);
+    text-align:center;
+  }
+
+  .rotator img{
+    width:100px;
+    height:100px;
+    border-radius:100%;
+    object-fit:cover;
+  }
+
+  .rotator-text{
+    font-size:14px;
+    margin-top:10px;
+  }
+
+  /* FAQ SECTION */
+  .faq-section{
+    max-width:600px;
+    margin:30px auto;
+    background:var(--card);
+    padding:15px;
+    border-radius:var(--radius);
+    box-shadow:0 2px 8px rgb(241, 97, 7);
+  }
+
+  .faq-section h2{
+    font-size:18px;
+    margin-bottom:15px;
+    text-align:center;
+  }
+
+  .faq-section p{
+    font-size:14px;
+    margin-bottom:8px;
+    text-align: center;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero-banner">
+  <div class="hero-content">
+    <h1>Compare South Africa’s Cheapest Car Insurance in 60 Seconds</h1>
+    <p>Instant quotes. No phone calls. Save up to R300–R600/month.</p>
+    <a class="hero-btn" href="#" onclick="trackAndRedirect()">Compare now</a>
+  </div>
+</div>
+
+<!-- MAIN TESTIMONIAL -->
+<div class="testimonial-hero">
+  <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80">
+  <div class="testimonial-hero-text">
+    "I found the best price for my car in just a few minutes. Honestly impressed!"
+    <strong>— Michell M.</strong>
+  </div>
+</div>
+
+<!-- ROTATING TESTIMONIALS -->
+<div class="rotator">
+  <img id="rotator-img" src="">
+  <div id="rotator-text" class="rotator-text"></div>
+</div>
+
+<!-- FAQ SECTION -->
+<div class="faq-section">
+  <h2>FAQs</h2>
+  <p><strong>Q. Is this free?</strong></p>
+  <p>Yes, comparing quotes is 100% free.</p>
+  <p><strong>Q. How long does it take?</strong></p>
+  <p>Just 1–2 minutes to get your quote.</p>
+  <p><strong>Q. Do I speak to anyone?</strong></p>
+  <p>No phone calls needed. Instant online comparison.</p>
+  <p><strong>Q. Can I cancel anytime?</strong></p>
+  <p>Yes, you can cancel your policy anytime without penalties.</p>
+  <p><strong>Q. Is my personal information safe ?</strong></p>
+  <p>Absolutely. All your details are fully secured and never shared without your consent.</p>
+</div>
+
+<script>
+const testimonials = [
+  {
+    img:"https://images.unsplash.com/photo-1546525848-3ce03ca516f6?q=80&w=870&auto=format&fit=crop",
+    text:"“Quick process and I actually saved money. Highly recommended.” — Peter K."
+  },
+  {
+    img:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80",
+    text:"“Comparing offers was easier than I expected. 5 stars!” — Amanda S."
+  },
+  {
+    img:"https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=500&q=80",
+    text:"“Saved me both time and money. Will use again!” — Olivia R."
+  },
+  {
+    img:"https://plus.unsplash.com/premium_photo-1658506984019-e17551fc8b98?q=80&w=428&auto=format&fit=crop",
+    text:"“Found affordable car insurance under 5 minutes, saved money and got peace of mind!” — Andiswa N."
+  }
+];
+
+let i=0;
+function rotate(){
+  document.getElementById("rotator-img").src = testimonials[i].img;
+  document.getElementById("rotator-text").innerHTML = testimonials[i].text;
+  i = (i+1) % testimonials.length;
+}
+rotate();
+setInterval(rotate, 3500);
+
+function trackAndRedirect(){
+  window.location.href = "http://tracking.affcoza.com/aff_c?offer_id=377&aff_id=26269&source=edenwebapp";
+}
+</script>
+
+</body>
+</html>
